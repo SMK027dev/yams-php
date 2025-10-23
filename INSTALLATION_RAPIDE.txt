@@ -1,0 +1,277 @@
+═══════════════════════════════════════════════════════════════
+  🎲 YAMS MULTIJOUEUR - INSTALLATION RAPIDE
+  Configuration MySQL/MariaDB
+═══════════════════════════════════════════════════════════════
+
+📦 CONTENU DE L'ARCHIVE
+------------------------
+yams_php/
+├── index.html                  # Page principale
+├── api/                        # API REST PHP
+│   ├── players.php             # Gestion des joueurs
+│   ├── games.php               # Gestion des parties
+│   └── gameplay.php            # Logique de jeu
+├── css/
+│   └── style.css               # Styles
+├── js/
+│   └── app.js                  # JavaScript
+├── includes/
+│   ├── config.php              # Configuration MySQL
+│   └── init_db.php             # Initialisation BDD
+├── database_schema.sql         # Schéma SQL (initialisation manuelle)
+├── CONFIGURATION_MYSQL.md      # Guide détaillé MySQL
+└── README.md                   # Documentation complète
+
+🚀 INSTALLATION EN 3 ÉTAPES
+-----------------------------
+
+1️⃣  EXTRAIRE L'ARCHIVE
+   Décompressez yams_multijoueur.zip dans votre répertoire web
+   
+   Exemples:
+   • XAMPP:  C:\xampp\htdocs\yams
+   • WAMP:   C:\wamp64\www\yams
+   • Linux:  /var/www/html/yams
+
+2️⃣  CONFIGURER LA BASE DE DONNÉES
+   
+   Éditez le fichier: includes/config.php
+   
+   Modifiez ces lignes selon votre configuration:
+   
+   define('DB_HOST', 'localhost');        // Adresse serveur MySQL
+   define('DB_NAME', 'yams_game');        // Nom de la base
+   define('DB_USER', 'root');             // Utilisateur MySQL
+   define('DB_PASS', '');                 // Mot de passe
+   define('DB_PORT', '3306');             // Port MySQL
+   
+   📌 EXEMPLES DE CONFIGURATION:
+   
+   Serveur local (XAMPP/WAMP):
+   ──────────────────────────
+   define('DB_HOST', 'localhost');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');
+   
+   Serveur distant:
+   ──────────────────────────
+   define('DB_HOST', '192.168.1.100');
+   define('DB_USER', 'yams_user');
+   define('DB_PASS', 'votre_mot_de_passe');
+   
+   Serveur cloud (AWS, Google Cloud, etc.):
+   ──────────────────────────
+   define('DB_HOST', 'mysql.example.com');
+   define('DB_USER', 'admin');
+   define('DB_PASS', 'votre_mot_de_passe');
+
+3️⃣  INITIALISER LA BASE DE DONNÉES
+   
+   OPTION A - Via le navigateur (Recommandé):
+   ──────────────────────────────────────────
+   Accédez à: http://localhost/yams/includes/init_db.php
+   
+   Vous devriez voir:
+   {
+     "success": true,
+     "message": "Base de données MySQL/MariaDB initialisée avec succès"
+   }
+   
+   OPTION B - Via MySQL en ligne de commande:
+   ──────────────────────────────────────────
+   mysql -u root -p < database_schema.sql
+   
+   OPTION C - Via phpMyAdmin:
+   ──────────────────────────────────────────
+   1. Ouvrez phpMyAdmin
+   2. Cliquez sur "Importer"
+   3. Sélectionnez database_schema.sql
+   4. Cliquez sur "Exécuter"
+
+✅ C'EST PRÊT !
+   Accédez à: http://localhost/yams/
+
+═══════════════════════════════════════════════════════════════
+
+📋 PRÉREQUIS SYSTÈME
+---------------------
+• PHP 7.4 ou supérieur
+• Extension PHP PDO et PDO_MYSQL activées
+• MySQL 5.7+ OU MariaDB 10.3+
+• Serveur web (Apache, Nginx, ou serveur PHP intégré)
+
+🔍 VÉRIFIER LES EXTENSIONS PHP
+-------------------------------
+Créez un fichier phpinfo.php avec ce contenu:
+<?php phpinfo(); ?>
+
+Accédez à http://localhost/phpinfo.php
+Cherchez "PDO" et "pdo_mysql" - ils doivent être activés
+
+🔧 SERVEUR DE TEST RAPIDE
+--------------------------
+Si vous n'avez pas de serveur web configuré:
+
+cd yams_php
+php -S localhost:8080
+
+Puis accédez à: http://localhost:8080
+
+⚠️  Note: Le serveur PHP intégré est pour le développement uniquement
+
+═══════════════════════════════════════════════════════════════
+
+🎮 COMMENT JOUER
+-----------------
+1. Entrez votre nom d'utilisateur
+2. Créez une partie ou rejoignez une partie existante
+3. Attendez au moins 2 joueurs (maximum 6)
+4. L'hôte démarre la partie
+5. Lancez les dés (3 lancers max par tour)
+6. Cliquez sur les dés pour les verrouiller
+7. Choisissez une catégorie de score
+8. Le tour passe automatiquement au joueur suivant
+9. Après 13 rounds, le joueur avec le plus de points gagne!
+
+🏆 CATÉGORIES DE SCORE
+-----------------------
+• As (1):           Somme des dés montrant 1
+• Deux (2):         Somme des dés montrant 2
+• Trois (3):        Somme des dés montrant 3
+• Quatre (4):       Somme des dés montrant 4
+• Cinq (5):         Somme des dés montrant 5
+• Six (6):          Somme des dés montrant 6
+• Brelan:           3 dés identiques → somme totale
+• Carré:            4 dés identiques → somme totale
+• Full:             3 + 2 dés identiques → 25 points
+• Petite Suite:     4 dés consécutifs → 30 points
+• Grande Suite:     5 dés consécutifs → 40 points
+• Yams:             5 dés identiques → 50 points
+• Chance:           Somme de tous les dés
+
+═══════════════════════════════════════════════════════════════
+
+🐛 DÉPANNAGE
+-------------
+
+❌ Problème: Erreur "Access denied for user"
+✅ Solution: 
+   • Vérifiez DB_USER et DB_PASS dans includes/config.php
+   • Vérifiez que l'utilisateur MySQL existe
+   • Vérifiez les privilèges de l'utilisateur
+
+❌ Problème: Erreur "Can't connect to MySQL server"
+✅ Solution:
+   • Vérifiez que MySQL est démarré
+   • Windows: Ouvrez XAMPP/WAMP et démarrez MySQL
+   • Linux: sudo systemctl start mysql
+   • Vérifiez DB_HOST et DB_PORT
+
+❌ Problème: Erreur "Unknown database 'yams_game'"
+✅ Solution:
+   • Exécutez l'étape 3 (initialisation de la BDD)
+   • Accédez à includes/init_db.php via le navigateur
+   • Ou exécutez database_schema.sql manuellement
+
+❌ Problème: Page blanche
+✅ Solution:
+   • Vérifiez les logs d'erreur PHP
+   • Vérifiez que l'extension PDO_MYSQL est activée
+   • Activez display_errors dans php.ini pour voir les erreurs
+
+❌ Problème: Les parties ne se rafraîchissent pas
+✅ Solution:
+   • Vérifiez que JavaScript est activé
+   • Ouvrez la console du navigateur (F12)
+   • Vérifiez les erreurs dans la console
+
+❌ Problème: Erreur 404 sur les API
+✅ Solution:
+   • Vérifiez que mod_rewrite est activé (Apache)
+   • Vérifiez les chemins dans js/app.js
+
+═══════════════════════════════════════════════════════════════
+
+🔒 SÉCURITÉ (IMPORTANT POUR LA PRODUCTION)
+-------------------------------------------
+
+1. CRÉER UN UTILISATEUR MYSQL DÉDIÉ:
+   
+   mysql -u root -p
+   
+   CREATE USER 'yams_user'@'localhost' 
+   IDENTIFIED BY 'mot_de_passe_securise';
+   
+   GRANT SELECT, INSERT, UPDATE, DELETE 
+   ON yams_game.* TO 'yams_user'@'localhost';
+   
+   FLUSH PRIVILEGES;
+   
+   Puis mettez à jour includes/config.php avec ces identifiants
+
+2. UTILISER DES MOTS DE PASSE FORTS
+
+3. ACTIVER HTTPS SUR VOTRE SERVEUR
+
+4. DÉSACTIVER display_errors EN PRODUCTION:
+   Dans includes/config.php, changez:
+   ini_set('display_errors', 0);
+
+5. SAUVEGARDER RÉGULIÈREMENT:
+   mysqldump -u root -p yams_game > backup.sql
+
+═══════════════════════════════════════════════════════════════
+
+📖 DOCUMENTATION COMPLÈTE
+--------------------------
+
+Pour plus d'informations, consultez:
+
+• README.md
+  Documentation technique complète, structure BDD, API
+
+• CONFIGURATION_MYSQL.md
+  Guide détaillé pour:
+  - Configuration serveur distant
+  - Création d'utilisateur sécurisé
+  - Dépannage avancé
+  - Bonnes pratiques de sécurité
+
+• database_schema.sql
+  Schéma SQL complet avec commentaires
+
+═══════════════════════════════════════════════════════════════
+
+📊 STRUCTURE DE LA BASE DE DONNÉES
+-----------------------------------
+
+5 tables seront créées automatiquement:
+
+1. players        → Informations des joueurs
+2. games          → Informations des parties
+3. game_players   → Association joueurs-parties
+4. scores         → Scores enregistrés
+5. dice_state     → État actuel des dés
+
+═══════════════════════════════════════════════════════════════
+
+✅ CHECKLIST D'INSTALLATION
+----------------------------
+
+□ Archive extraite dans le répertoire web
+□ MySQL/MariaDB installé et démarré
+□ Extension PHP PDO_MYSQL activée
+□ Fichier includes/config.php configuré
+□ Base de données initialisée (étape 3)
+□ Application accessible (http://localhost/yams/)
+□ Test de connexion réussi
+□ Première partie créée et testée
+
+═══════════════════════════════════════════════════════════════
+
+🎉 BON JEU !
+
+Pour toute question, consultez:
+• README.md pour la documentation générale
+• CONFIGURATION_MYSQL.md pour les problèmes de base de données
+
